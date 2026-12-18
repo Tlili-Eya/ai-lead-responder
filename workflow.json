@@ -1,0 +1,1038 @@
+{
+  "name": "AI Lead Responder & CRM Qualifier (EN/AR/FR) - Azure Crest demo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "4eada62d-c7cc-4b3d-bbc2-716d3adae100",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "c55d7d52-0b1c-44f2-909c-265a5b4fb944"
+    },
+    {
+      "parameters": {},
+      "id": "fcf4f429-00f6-4af2-afa9-ae80573f890b",
+      "name": "Manual Test Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 10 realistic EN / AR / FR enquiries for a Dubai real-estate agency (fictional demo data)\nconst leads = [\n  {\n    \"name\": \"Khalid Al Mansoori\",\n    \"email\": \"khalid.mansoori@example.ae\",\n    \"phone\": \"+971501234567\",\n    \"company\": \"Al Mansoori Holdings\",\n    \"country\": \"UAE\",\n    \"channel\": \"whatsapp\",\n    \"message\": \"السلام عليكم، أبحث عن شقة غرفتين في دبي مارينا أو JBR للشراء، الميزانية حوالي 2.5 مليون درهم. هل يمكن ترتيب معاينة هذا الأسبوع؟\"\n  },\n  {\n    \"name\": \"Noura Al Qahtani\",\n    \"email\": \"noura.alqahtani@example.sa\",\n    \"phone\": \"+966551234567\",\n    \"company\": \"\",\n    \"country\": \"Saudi Arabia\",\n    \"channel\": \"web_form\",\n    \"message\": \"مرحبا، أنا مستثمرة من الرياض وأبغى أستثمر في مشروع على الخارطة في دبي، ميزانيتي من 1.5 إلى 2 مليون درهم. وش المشاريع المتوفرة وخطط الدفع؟\"\n  },\n  {\n    \"name\": \"Claire Dubois\",\n    \"email\": \"claire.dubois@example.fr\",\n    \"phone\": \"+33612345678\",\n    \"company\": \"\",\n    \"country\": \"France\",\n    \"channel\": \"web_form\",\n    \"message\": \"Bonjour, nous déménageons de Paris à Dubaï en février avec nos deux enfants. Nous cherchons une villa de 3 chambres à louer près d'une école française, budget environ 250 000 AED par an. Pouvez-vous nous aider ?\"\n  },\n  {\n    \"name\": \"James Carter\",\n    \"email\": \"james.carter@example.com\",\n    \"phone\": \"+12125550147\",\n    \"company\": \"Carter Capital\",\n    \"country\": \"USA\",\n    \"channel\": \"web_form\",\n    \"message\": \"Hi, I'm looking to buy 2-3 rental apartments in Dubai as an investment, cash buyer, around AED 4M total. What areas give the best rental yield right now? I'm free for a call this week.\"\n  },\n  {\n    \"name\": \"Sophie Martin\",\n    \"email\": \"sophie.martin@example.co.uk\",\n    \"phone\": \"+447700900123\",\n    \"company\": \"\",\n    \"country\": \"UK\",\n    \"channel\": \"web_form\",\n    \"message\": \"Hello, I own a 1-bed apartment in Business Bay and I live in London. I'm looking for a reliable agency to manage it (tenants, maintenance, rent collection). What are your fees?\"\n  },\n  {\n    \"name\": \"Youssef Benali\",\n    \"email\": \"youssef.benali@example.ma\",\n    \"phone\": \"+212612345678\",\n    \"company\": \"\",\n    \"country\": \"Morocco\",\n    \"channel\": \"whatsapp\",\n    \"message\": \"Bonjour, je suis intéressé par un studio meublé à JLT pour 12 mois, j'arrive à Dubaï le 15 janvier. Quel est le loyer moyen et quels documents faut-il ?\"\n  },\n  {\n    \"name\": \"Fatima Al Zahra\",\n    \"email\": \"fatima.alzahra@example.ae\",\n    \"phone\": \"+971559876543\",\n    \"company\": \"\",\n    \"country\": \"UAE\",\n    \"channel\": \"web_form\",\n    \"message\": \"انتهى عقد الإيجار منذ شهرين وما زلت لم أسترد مبلغ التأمين 10,000 درهم. راسلتكم ثلاث مرات بدون أي رد. أريد حلاً فوراً.\"\n  },\n  {\n    \"name\": \"Lukas Becker\",\n    \"email\": \"lukas.becker@example.de\",\n    \"phone\": \"\",\n    \"company\": \"\",\n    \"country\": \"Germany\",\n    \"channel\": \"web_form\",\n    \"message\": \"Just browsing for now, maybe looking at Dubai next year. Could you send some general information about the market?\"\n  },\n  {\n    \"name\": \"SEO Growth Team\",\n    \"email\": \"offers@example.biz\",\n    \"phone\": \"\",\n    \"company\": \"\",\n    \"country\": \"\",\n    \"channel\": \"web_form\",\n    \"message\": \"We offer SEO services and 500 high DA backlinks guest post for only $49! Rank #1 on Google guaranteed. Reply now for crypto discount.\"\n  },\n  {\n    \"name\": \"Ahmed\",\n    \"email\": \"ahmed@not-an-email\",\n    \"phone\": \"\",\n    \"company\": \"\",\n    \"country\": \"Egypt\",\n    \"channel\": \"web_form\",\n    \"message\": \"عايز أعرف الأسعار\"\n  }\n];\nreturn leads.map(l => ({ json: { body: l } }));"
+      },
+      "id": "d316476a-0ec8-4ace-8480-a61995f41978",
+      "name": "Load Bilingual Test Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============ EDIT ONLY THIS BOX ============\nconst settings = {\n  // --- The business this assistant works for (fictional demo client) ---\n  business_name: 'Azure Crest Properties',\n  business_description: 'a boutique real-estate agency in Dubai Marina, UAE, helping local and international clients buy, rent and invest in Dubai property.',\n  services: 'apartment and villa sales, long-term rentals, off-plan investments, property management for overseas landlords',\n  agent_name: 'Sara Haddad',\n  agent_title: 'Client Relations Manager',\n  business_phone: '+971 4 000 0000',\n  business_website: 'azurecrest.example',\n  business_address: 'Marina Plaza, Dubai Marina, UAE',\n  brand_color: '#0b3d5c',\n  // --- Operations ---\n  owner_email: 'you@example.com',          // hot-lead, complaint and error alerts\n  google_sheet_id: 'PASTE_YOUR_SHEET_ID_HERE',   // from the sheet URL: /d/<THIS PART>/edit\n  demo_mode: true,        // true = customer replies go to owner_email (+alias) instead of the lead\n  show_demo_note: false,  // small grey \"demo mode\" line under each reply\n  hot_score: 70,\n  groq_model: 'openai/gpt-oss-120b',\n  gemini_model: 'gemini-flash-lite-latest',\n  whatsapp_phone_number_id: ''   // empty = WhatsApp leads are answered by email\n};\n// ===========================================\nreturn $input.all().map(i => ({ json: { ...i.json, settings } }));"
+      },
+      "id": "c11dc44a-dbca-408e-9a97-6d617b1201f7",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Normalize any inbound payload (web form, WhatsApp relay, ads form...) + build the AI prompt.\nconst receivedAt = Date.now();\nconst s = $json.settings;\nconst src = $json.body ?? $json;\nconst str = v => (v ?? '').toString().trim();\n\nconst name    = str(src.name || src.full_name || src.contact_name);\nconst email   = str(src.email).toLowerCase();\nconst phone   = str(src.phone || src.whatsapp || src.mobile).replace(/[^\\d+]/g, '');\nconst message = str(src.message || src.text || src.inquiry);\nconst channel = str(src.channel || (phone && !email ? 'whatsapp' : 'web_form')).toLowerCase();\nconst company = str(src.company);\nconst country = str(src.country);\n\n// Language detection: Arabic script, then French markers, else English\nconst arChars = (message.match(/[؀-ۿ]/g) || []).length;\nconst frWords = (message.toLowerCase().match(/\\b(bonjour|je|nous|vous|est|une|des|pour|avec|merci|appartement|loyer|cherchons|pouvez|quel|quels)\\b/g) || []).length;\nconst language = arChars > message.length * 0.2 ? 'ar' : (frWords >= 2 || /[éèêàçù]/.test(message) && frWords >= 1) ? 'fr' : 'en';\nconst langName = { ar: 'Arabic (Modern Standard Arabic, warm Gulf-friendly tone)', fr: 'French (professional, vouvoiement)', en: 'English' }[language];\n\n// Validation\nconst errors = [];\nif (!message || message.length < 3) errors.push('message is required');\nif (!email && !phone) errors.push('email or phone is required');\nif (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) errors.push('email is invalid');\nif (phone && phone.replace(/\\D/g, '').length < 8) errors.push('phone is invalid');\n\n// Deterministic lead id (dedupe key)\nlet h = 0; for (const c of (email || phone)) h = (h * 31 + c.charCodeAt(0)) >>> 0;\nconst lead_id = 'LD-' + h.toString(36).toUpperCase();\n\nconst system = `You are the client-relations assistant of ${s.business_name}, ${s.business_description}\nServices: ${s.services}.\nAnalyse the inbound enquiry and return ONLY a JSON object with exactly these keys:\n{\n \"intent\": \"buy|rent|invest|book|quote|support|complaint|partnership|spam|other\",\n \"service\": short English label of what they want,\n \"budget\": string or null (keep the currency),\n \"timeline\": \"urgent|this_week|this_month|later|unknown\",\n \"score\": integer 0-100 = buying intent x urgency x budget fit (cash buyer with budget and date = 85+; clear rental, management or investment need with a date or budget = 50-69; vague interest = 30-49; just browsing = under 30; complaint = 10),\n \"is_spam\": boolean,\n \"needs_human\": boolean (true for complaints, refunds, legal issues or deals above AED 3M),\n \"summary_en\": one English sentence, max 25 words,\n \"reply_message\": the reply to send, written in ${langName}\n}\nRules for reply_message: address the person by first name; thank them; show you understood their exact request (area, budget, dates); ask ONE qualifying question OR propose a call/viewing slot; max 80 words; no prices, availability or legal promises you cannot know; no signature (it is added automatically); for complaints apologise sincerely and say a senior team member will call them today.`;\nconst user = `Name: ${name || 'unknown'}\\nCompany: ${company || '-'}\\nCountry: ${country || '-'}\\nChannel: ${channel}\\nMessage:\\n<<<${message}>>>`;\n\nreturn { json: {\n  lead_id, name, email, phone, company, country, channel, language, message,\n  received_at: new Date(receivedAt).toISOString(), received_ms: receivedAt,\n  valid: errors.length === 0, validation_errors: errors,\n  system_prompt: system, user_prompt: user,\n  llm_messages: [{ role: 'system', content: system }, { role: 'user', content: user }]\n}};\n"
+      },
+      "id": "260cbecc-1ea1-4c8d-8ade-d7f3cce931ab",
+      "name": "Normalize & Build Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "409ff522-fd7e-47e4-9bac-131c63513ea2",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "893c7798-3c52-4c17-af31-1046e4d2a86c",
+      "name": "Payload Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'rejected', lead_id: $json.lead_id, errors: $json.validation_errors }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "ea1654d5-d4ea-4843-a458-fc8a8aa74e53",
+      "name": "Respond 422 Invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ model: $('Settings').first().json.settings.groq_model, temperature: 0.2, max_tokens: 1500, response_format: { type: 'json_object' }, messages: $json.llm_messages }, $('Settings').first().json.settings.groq_model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {})) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "a0cbcb73-e033-4da7-bfb3-876dc9a361dc",
+      "name": "Groq: Qualify Lead (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        380
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $('Settings').first().json.settings.gemini_model + ':generateContent' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ role: 'user', parts: [{ text: $('Normalize & Build Prompt').item.json.system_prompt + '\\n\\n' + $('Normalize & Build Prompt').item.json.user_prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          },
+          "timeout": 40000
+        }
+      },
+      "id": "796ab007-3cec-4b57-9bec-b1766501fab8",
+      "name": "Gemini Fallback (Flash)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        580
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Accepts Groq, Gemini, or (if both failed) a deterministic rule-based fallback.\n// Enforces the JSON schema, then builds the branded HTML emails.\nconst lead = $('Normalize & Build Prompt').item.json;\nconst s = $('Settings').first().json.settings;\nlet raw = null, ai_provider = 'rules_fallback', ai_error = '';\n\nif ($json.choices?.[0]?.message?.content) { raw = $json.choices[0].message.content; ai_provider = 'groq'; }\nelse if ($json.candidates?.[0]?.content?.parts?.[0]?.text) { raw = $json.candidates[0].content.parts[0].text; ai_provider = 'gemini'; }\nelse if ($json.error) { ai_error = String($json.error.message || $json.error.description || JSON.stringify($json.error)).slice(0, 300); }\n\nlet ai = null;\nif (raw) {\n  try { ai = JSON.parse(raw.replace(/^```(json)?|```$/g, '').trim()); }\n  catch (e) { const m = raw.match(/\\{[\\s\\S]*\\}/); if (m) { try { ai = JSON.parse(m[0]); } catch (_) {} } }\n  if (!ai) { ai_error = 'AI returned non-JSON output'; ai_provider += '_unparseable'; }\n}\n\nconst first = (lead.name || '').split(' ')[0];\n// ---- Rule-based fallback: the lead is never dropped ----\nif (!ai) {\n  const t = lead.message.toLowerCase();\n  const hot = /\\b(urgent|asap|today|this week|viewing|buy|cash|budget|call)\\b|عاجل|اليوم|هذا الأسبوع|معاينة|للشراء|ميزانية|ميزانيتي|\\b(urgent|visite|acheter|budget|cette semaine)\\b/;\n  const complaint = /\\b(refund|complaint|deposit)\\b|استرجاع|أسترد|التأمين|شكوى|\\b(remboursement|plainte|caution)\\b/;\n  const later = /\\b(browsing|next year|just looking)\\b|السنة القادمة|l'année prochaine/;\n  const spam = /(seo services|backlinks|crypto|casino|guest post|loan offer)/;\n  const isSpam = spam.test(t), isComplaint = complaint.test(t);\n  const sc = isSpam ? 0 : isComplaint ? 10 : later.test(t) ? 25 : hot.test(t) ? 65 : 45;\n  const R = {\n    en: isComplaint ? `Dear ${first}, we sincerely apologise for the delay. A senior member of our team will call you today to resolve this personally.`\n                    : `Dear ${first}, thank you for contacting ${s.business_name}. We have received your enquiry and one of our advisors will contact you shortly. When is the best time to call you?`,\n    ar: isComplaint ? `عزيزي/عزيزتي ${first}، نعتذر بشدة عن هذا التأخير. سيتواصل معك أحد كبار أعضاء فريقنا اليوم لحل الموضوع شخصياً.`\n                    : `مرحباً ${first}، شكراً لتواصلك مع ${s.business_name}. استلمنا طلبك وسيتواصل معك أحد مستشارينا قريباً. ما هو أنسب وقت للاتصال بك؟`,\n    fr: isComplaint ? `Bonjour ${first}, nous vous présentons nos sincères excuses pour ce retard. Un responsable de notre équipe vous appellera aujourd'hui pour régler ce point personnellement.`\n                    : `Bonjour ${first}, merci d'avoir contacté ${s.business_name}. Nous avons bien reçu votre demande et l'un de nos conseillers vous contactera très prochainement. Quel est le meilleur moment pour vous appeler ?`\n  };\n  ai = { intent: isSpam ? 'spam' : isComplaint ? 'complaint' : 'other', service: 'unknown', budget: null, timeline: 'unknown',\n         score: sc, is_spam: isSpam, needs_human: !isSpam, summary_en: 'AI unavailable - rule-based triage applied.', reply_message: R[lead.language] || R.en };\n}\n\n// ---- Schema enforcement: the LLM is never trusted blindly ----\nconst INTENTS = ['buy','rent','invest','book','quote','support','complaint','partnership','spam','other'];\nconst TIMELINES = ['urgent','this_week','this_month','later','unknown'];\nconst score = Math.max(0, Math.min(100, parseInt(ai.score, 10) || 0));\nconst is_spam = ai.is_spam === true || ai.intent === 'spam';\nconst intent = INTENTS.includes(ai.intent) ? ai.intent : 'other';\nconst tier = is_spam ? 'spam' : score >= s.hot_score ? 'hot' : score >= 40 ? 'warm' : 'cold';\nconst row = {\n  lead_id: lead.lead_id, received_at: lead.received_at,\n  name: lead.name, email: lead.email, phone: lead.phone, company: lead.company, country: lead.country,\n  channel: lead.channel, language: lead.language, message: lead.message.slice(0, 1000),\n  intent, service: String(ai.service || 'unknown').slice(0, 80),\n  budget: ai.budget ? String(ai.budget).slice(0, 60) : '',\n  timeline: TIMELINES.includes(ai.timeline) ? ai.timeline : 'unknown',\n  score, tier, is_spam,\n  needs_human: ai.needs_human === true || tier === 'hot' || intent === 'complaint',\n  summary_en: String(ai.summary_en || '').slice(0, 200),\n  reply_message: String(ai.reply_message || '').trim().slice(0, 900),\n  ai_provider, ai_error,\n  status: is_spam ? 'spam_ignored' : 'auto_replied',\n  processing_ms: Date.now() - lead.received_ms\n};\n\n// ---- Branded HTML emails ----\nconst esc = t => String(t ?? '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst L = row.language, rtl = L === 'ar', dir = rtl ? 'rtl' : 'ltr', align = rtl ? 'right' : 'left';\nconst font = rtl ? \"Tahoma,'Segoe UI',Arial,sans-serif\" : \"'Segoe UI',Helvetica,Arial,sans-serif\";\nconst T = {\n  en: { subj: `Your enquiry with ${s.business_name}`, regards: 'Kind regards,', ref: 'Reference' },\n  ar: { subj: `استفسارك لدى ${s.business_name}`, regards: 'مع أطيب التحيات،', ref: 'رقم المرجع' },\n  fr: { subj: `Votre demande auprès de ${s.business_name}`, regards: 'Bien cordialement,', ref: 'Référence' }\n}[L] || {};\nconst slug = (row.name || 'lead').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '').slice(0, 20) || 'lead';\nconst reply_to = s.demo_mode ? s.owner_email.replace('@', `+${slug}@`) : row.email;\n\nconst reply_html = `<div style=\"background:#f4f5f7;padding:24px 0\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;margin:auto;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e6e8eb\">\n<tr><td style=\"background:${s.brand_color};padding:18px 28px;color:#ffffff;font-family:'Segoe UI',Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:.3px\">${esc(s.business_name)}</td></tr>\n<tr><td dir=\"${dir}\" style=\"padding:28px;font-family:${font};font-size:15px;line-height:1.75;color:#1f2933;text-align:${align}\">\n<p style=\"margin:0 0 22px;white-space:pre-line\">${esc(row.reply_message)}</p>\n<p style=\"margin:0\">${T.regards}</p>\n<p style=\"margin:6px 0 0\"><b>${esc(s.agent_name)}</b><br><span style=\"color:#52606d\">${esc(s.agent_title)} · ${esc(s.business_name)}</span><br>\n<span dir=\"ltr\" style=\"color:#52606d;unicode-bidi:isolate;display:inline-block\">${esc(s.business_phone)} · ${esc(s.business_website)}</span></p>\n</td></tr>\n<tr><td dir=\"${dir}\" style=\"padding:14px 28px;background:#f9fafb;border-top:1px solid #eef0f2;font-family:${font};font-size:12px;color:#7b8794;text-align:${align}\">\n${esc(s.business_address)} · ${T.ref}: ${row.lead_id}</td></tr></table>\n${s.show_demo_note ? `<p style=\"text-align:center;font:11px Arial;color:#9aa5b1;margin:10px 0 0\">Demo mode - originally addressed to ${esc(row.email)}</p>` : ''}</div>`;\n\nconst color = { hot: '#c0392b', warm: '#d68910', cold: '#2e86c1', spam: '#7f8c8d' }[tier];\nconst fld = (k, v) => `<tr><td style=\"padding:7px 12px;color:#7b8794;width:120px;border-bottom:1px solid #f0f2f4\">${k}</td><td style=\"padding:7px 12px;border-bottom:1px solid #f0f2f4\">${esc(v) || '-'}</td></tr>`;\nconst owner_html = `<div style=\"background:#f4f5f7;padding:24px 0\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:620px;margin:auto;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e6e8eb;font-family:'Segoe UI',Arial,sans-serif\">\n<tr><td style=\"background:${color};color:#fff;padding:18px 24px\"><div style=\"font-size:12px;letter-spacing:1px;opacity:.9\">${tier.toUpperCase()} LEAD · SCORE ${score}/100${row.needs_human ? ' · ACTION REQUIRED' : ''}</div>\n<div style=\"font-size:21px;font-weight:600;margin-top:4px\">${esc(row.name)}${row.company ? ' · ' + esc(row.company) : ''}</div></td></tr>\n<tr><td style=\"padding:20px 24px;font-size:14px;color:#1f2933\">\n<p style=\"margin:0 0 14px;font-size:15px\">${esc(row.summary_en)}</p>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px\">${fld('Request', row.service)}${fld('Budget', row.budget)}${fld('Timeline', row.timeline.replace('_', ' '))}${fld('Language', {ar:'Arabic',fr:'French',en:'English'}[L])}${fld('Channel', row.channel.replace('_', ' '))}${fld('Email', row.email)}${fld('Phone', row.phone)}${fld('Country', row.country)}</table>\n<p style=\"margin:18px 0 6px;color:#7b8794;font-size:12px;letter-spacing:.5px\">CUSTOMER MESSAGE</p>\n<div dir=\"auto\" style=\"background:#f9fafb;border-radius:6px;padding:12px 14px;white-space:pre-line\">${esc(row.message)}</div>\n<p style=\"margin:18px 0 6px;color:#7b8794;font-size:12px;letter-spacing:.5px\">AUTO-REPLY SENT · ${(row.processing_ms / 1000).toFixed(1)} s AFTER ARRIVAL</p>\n<div dir=\"${dir}\" style=\"background:#eefaf3;border-radius:6px;padding:12px 14px;text-align:${align};white-space:pre-line\">${esc(row.reply_message)}</div>\n<p style=\"margin:18px 0 0\"><b>Next step:</b> ${intent === 'complaint' ? 'call the customer today and resolve the issue.' : 'call within the hour while intent is high.'}</p>\n</td></tr><tr><td style=\"padding:12px 24px;background:#f9fafb;border-top:1px solid #eef0f2;font-size:12px;color:#7b8794\">Lead ${row.lead_id} · saved to CRM · qualified by ${ai_provider}</td></tr></table></div>`;\n\nreturn { json: { ...row, _email: {\n  reply_to, reply_subject: T.subj, reply_html,\n  owner_subject: `${row.needs_human && intent === 'complaint' ? 'Complaint - call today' : tier === 'hot' ? 'Hot lead' : 'New lead'} (${score}/100): ${row.name} - ${row.service}`,\n  owner_html\n}}};\n"
+      },
+      "id": "1541d02a-5f13-4c57-9708-c7477b18686c",
+      "name": "Parse & Validate AI JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.settings.google_sheet_id }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "received_at": "={{ $json.received_at }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "phone": "={{ $json.phone }}",
+            "company": "={{ $json.company }}",
+            "country": "={{ $json.country }}",
+            "channel": "={{ $json.channel }}",
+            "language": "={{ $json.language }}",
+            "message": "={{ $json.message }}",
+            "intent": "={{ $json.intent }}",
+            "service": "={{ $json.service }}",
+            "budget": "={{ $json.budget }}",
+            "timeline": "={{ $json.timeline }}",
+            "score": "={{ $json.score }}",
+            "tier": "={{ $json.tier }}",
+            "is_spam": "={{ $json.is_spam }}",
+            "needs_human": "={{ $json.needs_human }}",
+            "summary_en": "={{ $json.summary_en }}",
+            "reply_message": "={{ $json.reply_message }}",
+            "ai_provider": "={{ $json.ai_provider }}",
+            "ai_error": "={{ $json.ai_error }}",
+            "status": "={{ $json.status }}",
+            "processing_ms": "={{ $json.processing_ms }}"
+          },
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timeline",
+              "displayName": "timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_spam",
+              "displayName": "is_spam",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "needs_human",
+              "displayName": "needs_human",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary_en",
+              "displayName": "summary_en",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reply_message",
+              "displayName": "reply_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_provider",
+              "displayName": "ai_provider",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_error",
+              "displayName": "ai_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_ms",
+              "displayName": "processing_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "ac5f2b86-b280-406e-becd-9aa9583a9af4",
+      "name": "Upsert Lead to CRM (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1780,
+        180
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// One alert for the whole batch (Sheets fails as a batch)\nconst s = $('Settings').first().json.settings;\nconst leads = $('Parse & Validate AI JSON').all().map(i => i.json);\nconst err = $json.error?.message || $json.error?.description || JSON.stringify($json.error || $json);\nconst esc = t => String(t ?? '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst rows = leads.map(l => `<tr><td style=\"padding:6px 10px;border-bottom:1px solid #eee\">${esc(l.lead_id)}</td><td style=\"padding:6px 10px;border-bottom:1px solid #eee\">${esc(l.name)}</td><td style=\"padding:6px 10px;border-bottom:1px solid #eee\">${esc(l.tier)} (${l.score})</td></tr>`).join('');\nconst html = `<div style=\"font-family:Segoe UI,Arial,sans-serif;max-width:620px;margin:auto;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden\">\n<div style=\"background:#b91c1c;color:#fff;padding:16px 20px;font-size:18px;font-weight:600\">CRM sync failed - leads were still answered</div>\n<div style=\"padding:18px 20px;color:#111\">\n<p style=\"margin:0 0 10px\">Google Sheets did not accept the update after 3 retries. Customer replies were <b>not</b> blocked.</p>\n<p style=\"margin:0 0 14px;background:#fef2f2;border-left:4px solid #b91c1c;padding:10px;font-family:Consolas,monospace;font-size:13px\">${esc(err)}</p>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px\"><tr style=\"background:#f9fafb\"><th align=\"left\" style=\"padding:6px 10px\">Lead ID</th><th align=\"left\" style=\"padding:6px 10px\">Name</th><th align=\"left\" style=\"padding:6px 10px\">Tier</th></tr>${rows}</table>\n<p style=\"margin:14px 0 0;color:#6b7280;font-size:12px\">Check: sheet ID in Settings, tab named \"Leads\", Google credential connected.</p></div></div>`;\nreturn [{ json: { subject: `CRM sync failed - ${leads.length} lead(s) need to be added manually`, html, to: s.owner_email } }];"
+      },
+      "id": "288b1abe-a22d-4795-aa4a-fa147b756788",
+      "name": "Build CRM Failure Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Settings').first().json.settings.business_name }}"
+        }
+      },
+      "id": "05bef386-9f64-4f70-8b9f-bee5ee0076b8",
+      "name": "Alert Owner: CRM Failed",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2220,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "65ec1c6a-9b43-4c9d-9deb-86c7af677899",
+              "leftValue": "={{ $json.needs_human }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c37c80c0-a34d-4922-a2c7-fad6aadcfefb",
+      "name": "Hot Lead or Complaint?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Settings').first().json.settings.owner_email }}",
+        "subject": "={{ $json._email.owner_subject }}",
+        "emailType": "html",
+        "message": "={{ $json._email.owner_html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Settings').first().json.settings.business_name }}"
+        }
+      },
+      "id": "8606afd9-8f5f-480e-b8e9-7db852958e51",
+      "name": "Notify Owner: Hot Lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2000,
+        -80
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ffa343e7-d163-4a90-87ef-058400a5111a",
+              "leftValue": "={{ $json.is_spam }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f41cf7ff-e56f-494d-a73b-28f35532bf82",
+      "name": "Is Spam?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1780,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "89d62086-7628-49d0-9d91-5bc343d1cd25",
+              "leftValue": "={{ $json.channel }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "whatsapp"
+            },
+            {
+              "id": "dd792021-7e2a-416f-9aa1-4722c7b21e4d",
+              "leftValue": "={{ $json.phone }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "9879f36d-6a8e-4b88-8884-62c0de635b9a",
+              "leftValue": "={{ $('Settings').first().json.settings.whatsapp_phone_number_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d80914dc-6c02-440b-8258-2d47918389ba",
+      "name": "WhatsApp Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2000,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://graph.facebook.com/v21.0/' + $('Settings').first().json.settings.whatsapp_phone_number_id + '/messages' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.phone.replace(/\\D/g, ''), type: 'text', text: { preview_url: false, body: $json.reply_message } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "33ea52ec-dfce-4d76-a974-9f72061e0fa4",
+      "name": "Send WhatsApp Reply (Cloud API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        540
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json._email.reply_to }}",
+        "subject": "={{ $json._email.reply_subject }}",
+        "emailType": "html",
+        "message": "={{ $json._email.reply_html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Settings').first().json.settings.business_name }}"
+        }
+      },
+      "id": "4dce91ab-cced-41a1-8e06-466fdc6e9b01",
+      "name": "Send Email Reply (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2240,
+        760
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const p = $('Parse & Validate AI JSON').item.json;\nconst failed = !!$json.error;\nreturn { json: {\n  status: p.is_spam ? 'spam_ignored' : (failed ? 'reply_failed_queued_for_human' : 'replied'),\n  lead_id: p.lead_id, language: p.language, tier: p.tier, score: p.score,\n  reply_channel: p.is_spam ? null : ($json.messaging_product ? 'whatsapp' : 'email'),\n  reply_sent_to: p.is_spam ? null : p._email.reply_to,\n  ai_provider: p.ai_provider,\n  speed_to_lead_ms: Date.now() - new Date(p.received_at).getTime(),\n  error: failed ? ($json.error.message || 'send failed') : null\n}};"
+      },
+      "id": "f49a0e20-2445-4fff-aedf-4e664e7604e6",
+      "name": "Build Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "3b5d8d1a-34ed-48bb-aa50-f7a4a9ee0f0c",
+      "name": "Respond 200 JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2700,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Bilingual AI Lead Responder & CRM Qualifier (EN / AR / FR)\n**Every lead answered in seconds, 24/7, in the customer's language.**\n1. Lead arrives (web form / WhatsApp relay / ads) → validated\n2. Language detected (Arabic / French / English)\n3. LLM qualifies → strict JSON (intent, budget, timeline, score)\n4. Three parallel branches: **CRM upsert** · **hot-lead alert** · **customer reply**\n5. JSON response with speed-to-lead in ms\n\nFree tier only: Groq · Gemini · Google Sheets · Gmail",
+        "height": 360,
+        "width": 600,
+        "color": 4
+      },
+      "id": "02e8af7c-659d-4667-97a4-48771f837ce9",
+      "name": "Note: Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Reliability layer\n- 3x retry (2 s) on every external call, AI calls throttled 1/2 s\n- **AI fallback chain:** Groq → Gemini → rule-based triage\n- LLM output schema-validated + clamped\n- CRM down → one owner alert, replies still sent\n- Send failure → `reply_failed_queued_for_human`\n- 422 with field errors on bad payloads",
+        "height": 300,
+        "width": 480,
+        "color": 6
+      },
+      "id": "06b786be-0d53-4391-bc3f-18741eb5175a",
+      "name": "Note: Reliability",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1060,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Setup\nEdit **only the Settings node** (business name, owner email, sheet ID, demo mode).\nCredentials: Groq (Header Auth `Authorization: Bearer gsk_…`), Gemini (Query Auth `key`), Google Sheets + Gmail OAuth.\nSheet tab **Leads**, headers from `crm-sheet-headers.csv`.\n**demo_mode = true** → every reply lands in your own inbox.",
+        "height": 300,
+        "width": 560,
+        "color": 5
+      },
+      "id": "3d41925d-8e66-4706-860f-05851448d60b",
+      "name": "Note: Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        -300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test Run": {
+      "main": [
+        [
+          {
+            "node": "Load Bilingual Test Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Bilingual Test Leads": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Build Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Build Prompt": {
+      "main": [
+        [
+          {
+            "node": "Payload Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload Valid?": {
+      "main": [
+        [
+          {
+            "node": "Groq: Qualify Lead (LLM)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 422 Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Fallback (Flash)": {
+      "main": [
+        [
+          {
+            "node": "Parse & Validate AI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse & Validate AI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Validate AI JSON": {
+      "main": [
+        [
+          {
+            "node": "Upsert Lead to CRM (Google Sheets)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Hot Lead or Complaint?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is Spam?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Lead to CRM (Google Sheets)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Build CRM Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build CRM Failure Alert": {
+      "main": [
+        [
+          {
+            "node": "Alert Owner: CRM Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot Lead or Complaint?": {
+      "main": [
+        [
+          {
+            "node": "Notify Owner: Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Spam?": {
+      "main": [
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Lead?": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Reply (Cloud API)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email Reply (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Reply (Cloud API)": {
+      "main": [
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email Reply (Gmail)": {
+      "main": [
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Response": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq: Qualify Lead (LLM)": {
+      "main": [
+        [
+          {
+            "node": "Parse & Validate AI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gemini Fallback (Flash)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

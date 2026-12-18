@@ -1,0 +1,157 @@
+{
+  "business": "Azure Crest Properties (fictional Dubai real-estate agency, demo data)",
+  "leads": [
+    {
+      "name": "Khalid Al Mansoori",
+      "email": "khalid.mansoori@example.ae",
+      "phone": "+971501234567",
+      "company": "Al Mansoori Holdings",
+      "country": "UAE",
+      "channel": "whatsapp",
+      "message": "السلام عليكم، أبحث عن شقة غرفتين في دبي مارينا أو JBR للشراء، الميزانية حوالي 2.5 مليون درهم. هل يمكن ترتيب معاينة هذا الأسبوع؟"
+    },
+    {
+      "name": "Noura Al Qahtani",
+      "email": "noura.alqahtani@example.sa",
+      "phone": "+966551234567",
+      "company": "",
+      "country": "Saudi Arabia",
+      "channel": "web_form",
+      "message": "مرحبا، أنا مستثمرة من الرياض وأبغى أستثمر في مشروع على الخارطة في دبي، ميزانيتي من 1.5 إلى 2 مليون درهم. وش المشاريع المتوفرة وخطط الدفع؟"
+    },
+    {
+      "name": "Claire Dubois",
+      "email": "claire.dubois@example.fr",
+      "phone": "+33612345678",
+      "company": "",
+      "country": "France",
+      "channel": "web_form",
+      "message": "Bonjour, nous déménageons de Paris à Dubaï en février avec nos deux enfants. Nous cherchons une villa de 3 chambres à louer près d'une école française, budget environ 250 000 AED par an. Pouvez-vous nous aider ?"
+    },
+    {
+      "name": "James Carter",
+      "email": "james.carter@example.com",
+      "phone": "+12125550147",
+      "company": "Carter Capital",
+      "country": "USA",
+      "channel": "web_form",
+      "message": "Hi, I'm looking to buy 2-3 rental apartments in Dubai as an investment, cash buyer, around AED 4M total. What areas give the best rental yield right now? I'm free for a call this week."
+    },
+    {
+      "name": "Sophie Martin",
+      "email": "sophie.martin@example.co.uk",
+      "phone": "+447700900123",
+      "company": "",
+      "country": "UK",
+      "channel": "web_form",
+      "message": "Hello, I own a 1-bed apartment in Business Bay and I live in London. I'm looking for a reliable agency to manage it (tenants, maintenance, rent collection). What are your fees?"
+    },
+    {
+      "name": "Youssef Benali",
+      "email": "youssef.benali@example.ma",
+      "phone": "+212612345678",
+      "company": "",
+      "country": "Morocco",
+      "channel": "whatsapp",
+      "message": "Bonjour, je suis intéressé par un studio meublé à JLT pour 12 mois, j'arrive à Dubaï le 15 janvier. Quel est le loyer moyen et quels documents faut-il ?"
+    },
+    {
+      "name": "Fatima Al Zahra",
+      "email": "fatima.alzahra@example.ae",
+      "phone": "+971559876543",
+      "company": "",
+      "country": "UAE",
+      "channel": "web_form",
+      "message": "انتهى عقد الإيجار منذ شهرين وما زلت لم أسترد مبلغ التأمين 10,000 درهم. راسلتكم ثلاث مرات بدون أي رد. أريد حلاً فوراً."
+    },
+    {
+      "name": "Lukas Becker",
+      "email": "lukas.becker@example.de",
+      "phone": "",
+      "company": "",
+      "country": "Germany",
+      "channel": "web_form",
+      "message": "Just browsing for now, maybe looking at Dubai next year. Could you send some general information about the market?"
+    },
+    {
+      "name": "SEO Growth Team",
+      "email": "offers@example.biz",
+      "phone": "",
+      "company": "",
+      "country": "",
+      "channel": "web_form",
+      "message": "We offer SEO services and 500 high DA backlinks guest post for only $49! Rank #1 on Google guaranteed. Reply now for crypto discount."
+    },
+    {
+      "name": "Ahmed",
+      "email": "ahmed@not-an-email",
+      "phone": "",
+      "company": "",
+      "country": "Egypt",
+      "channel": "web_form",
+      "message": "عايز أعرف الأسعار"
+    }
+  ],
+  "expected_results": [
+    {
+      "lead": "Khalid Al Mansoori",
+      "language": "ar",
+      "expected": "hot",
+      "why": "Buyer, AED 2.5M, viewing this week"
+    },
+    {
+      "lead": "Noura Al Qahtani",
+      "language": "ar (Saudi dialect)",
+      "expected": "hot/warm",
+      "why": "Off-plan investor, AED 1.5-2M"
+    },
+    {
+      "lead": "Claire Dubois",
+      "language": "fr",
+      "expected": "hot/warm",
+      "why": "Family relocation, villa rental, Feb"
+    },
+    {
+      "lead": "James Carter",
+      "language": "en",
+      "expected": "hot",
+      "why": "Cash investor AED 4M, call this week"
+    },
+    {
+      "lead": "Sophie Martin",
+      "language": "en",
+      "expected": "warm",
+      "why": "Property management enquiry"
+    },
+    {
+      "lead": "Youssef Benali",
+      "language": "fr",
+      "expected": "warm",
+      "why": "Studio rental from 15 Jan"
+    },
+    {
+      "lead": "Fatima Al Zahra",
+      "language": "ar",
+      "expected": "needs_human",
+      "why": "Deposit refund complaint -> escalate"
+    },
+    {
+      "lead": "Lukas Becker",
+      "language": "en",
+      "expected": "cold",
+      "why": "Browsing, next year"
+    },
+    {
+      "lead": "SEO Growth Team",
+      "language": "en",
+      "expected": "spam",
+      "why": "No reply sent"
+    },
+    {
+      "lead": "Ahmed",
+      "language": "ar",
+      "expected": "422",
+      "why": "Invalid email rejected"
+    }
+  ]
+}
