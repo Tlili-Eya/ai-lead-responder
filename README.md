@@ -2,7 +2,7 @@
 
 An n8n workflow that reads each new enquiry, scores it, saves it to a CRM and replies in the customer's language: English, Arabic or French.
 
-![57-second demo: enquiries run through the workflow, the CRM fills and replies arrive](images/demo.gif)
+![86-second demo: enquiries run through the workflow, the CRM fills and replies arrive](images/demo.gif)
 
 [Download the demo in full quality](https://github.com/Tlili-Eya/ai-lead-responder/raw/main/docs/demo.mp4) · [Case study (PDF)](docs/case-study.pdf) · [Test results](docs/test-results.md)
 
